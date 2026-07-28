@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reformers' Hall of Fame</title>
+<style>
+  :root{
+    --paper:#F5F7FA; --white:#FFFFFF; --navy:#1B2A4A; --navy-deep:#10203C;
+    --steel:#2E74B5; --crimson:#B23A48; --gold:#C9A227; --green:#2F7D4F;
+    --ink:#22283A; --slate:#5B6770;
+  }
+  *{box-sizing:border-box;}
+  html{font-size:17px;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{margin:0;}
+  button{font-family:inherit;cursor:pointer;}
+  img{-webkit-user-drag:none;user-select:none;}
+  em{font-style:italic;}
+  .and-women{color:var(--gold);font-weight:800;}
+
+  /* ---------- Header ---------- */
+  .topbar{
+    background:linear-gradient(135deg,var(--navy),var(--navy-deep));
+    color:#fff; padding:22px 20px 26px;
+  }
+  .topbar-inner{
+    max-width:1200px;margin:0 auto;display:flex;align-items:flex-end;
+    justify-content:space-between;gap:20px;flex-wrap:wrap;
+  }
+  .brand h1{font-size:clamp(24px,4vw,34px);letter-spacing:0.3px;}
+  .brand .subtitle{margin:8px 0 0;font-size:17px;color:#cfd9ec;max-width:600px;}
+  .counter{
+    background:rgba(255,255,255,0.08);border:1px solid rgba(201,162,39,0.5);
+    border-radius:14px;padding:10px 18px;text-align:center;min-width:150px;
+  }
+  .counter-num{display:block;font-size:26px;font-weight:700;color:var(--gold);}
+  .counter-num.complete{color:#fff;}
+  .counter-label{font-size:13.5px;color:#cfd9ec;letter-spacing:0.3px;}
+
+  /* ---------- Intro ---------- */
+  .intro{
+    max-width:900px;margin:20px auto 0;padding:0 20px;
+    font-size:18px;color:var(--slate);text-align:center;
+  }
+
+  /* ---------- Awakening plaque ---------- */
+  .plaque{
+    max-width:900px;margin:18px auto 0;padding:16px 22px;
+    background:#fdf3e0;border:1px solid var(--gold);border-radius:12px;
+    text-align:center;
+  }
+  .plaque h3{color:var(--navy);font-size:15px;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:6px;}
+  .plaque p{font-size:16.5px;color:var(--ink);margin:0;line-height:1.5;}
+
+  /* ---------- Hall layout ---------- */
+  .hall-wrap{max-width:1220px;margin:14px auto 0;padding:0 20px;}
+  .hall-hero{
+    max-width:1220px;margin:0 auto;padding:0 20px;
+  }
+  .hall-hero-img{
+    width:100%;aspect-ratio:16/7;object-fit:cover;display:block;
+    border-radius:16px 16px 0 0;box-shadow:0 6px 20px rgba(16,32,60,0.3);
+  }
+  .room-labels{display:flex;gap:20px;margin-bottom:10px;}
+  .room-labels .rl{flex:1;text-align:center;font-weight:700;color:var(--navy);
+    font-size:16px;letter-spacing:0.4px;text-transform:uppercase;}
+  .hall-rooms{display:flex;gap:20px;position:relative;}
+  .room{
+    flex:1;position:relative;border-radius:16px;overflow:hidden;
+    background:linear-gradient(160deg,var(--navy),var(--navy-deep));
+    padding:22px 16px;min-height:520px;
+  }
+  .room-frames{display:flex;flex-direction:column;gap:14px;position:relative;z-index:1;}
+
+  /* People frames */
+  .p-frame-wrap{display:flex;flex-direction:column;align-items:center;transition:transform .25s ease;}
+  .p-frame-btn{background:none;border:none;padding:0;width:100%;display:flex;flex-direction:column;align-items:center;}
+  .p-frame{
+    width:100%;max-width:150px;aspect-ratio:3/4;border-radius:6px;overflow:hidden;
+    box-shadow:0 6px 16px rgba(0,0,0,0.45), 0 0 0 4px #d8c58a, 0 0 0 6px #8a6f2a;
+    transition:box-shadow .25s ease, transform .25s ease;background:#0b1424;
+  }
+  .p-frame img{width:100%;height:100%;object-fit:cover;display:block;}
+  .p-frame-wrap:hover .p-frame, .p-frame-wrap:focus-within .p-frame{
+    transform:translateY(-4px);
+    box-shadow:0 10px 22px rgba(0,0,0,0.5), 0 0 0 4px #ecd88f, 0 0 0 6px var(--gold), 0 0 18px 3px rgba(201,162,39,0.5);
+  }
+  .p-nameplate{
+    margin-top:8px;background:var(--navy-deep);color:var(--gold);
+    font-weight:600;font-size:15.5px;padding:5px 10px;border-radius:5px;
+    border:1px solid rgba(201,162,39,0.4);text-align:center;width:100%;max-width:150px;
+  }
+  .p-frame-wrap.visited .p-nameplate::after{content:" \2713";color:var(--green);}
+
+  /* Movement alcoves */
+  .m-alcove-wrap{display:flex;flex-direction:column;transition:transform .25s ease;}
+  .m-alcove-btn{background:none;border:none;padding:0;width:100%;display:block;text-align:left;}
+  .m-alcove{
+    width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;position:relative;
+    box-shadow:0 6px 16px rgba(0,0,0,0.45), inset 0 0 0 2px rgba(201,162,39,0.5);
+    transition:box-shadow .25s ease, transform .25s ease;background:#0b1424;
+  }
+  .m-alcove img{width:100%;height:100%;object-fit:cover;display:block;}
+  .m-alcove .m-label{
+    position:absolute;left:0;right:0;bottom:0;padding:8px 12px 7px;
+    background:linear-gradient(0deg,rgba(16,32,60,0.92),rgba(16,32,60,0));
+    color:#fff;font-weight:700;font-size:15px;
+  }
+  .m-alcove-wrap:hover .m-alcove, .m-alcove-wrap:focus-within .m-alcove{
+    transform:translateY(-3px);
+    box-shadow:0 10px 22px rgba(0,0,0,0.5), inset 0 0 0 3px var(--gold), 0 0 18px 3px rgba(201,162,39,0.5);
+  }
+  .m-alcove-wrap.visited .m-label::after{content:" \2713";color:var(--green);font-weight:800;}
+
+  /* Cable canvas overlay */
+  #cableCanvas{position:absolute;inset:0;pointer-events:none;z-index:5;width:100%;height:100%;}
+
+  /* Glow / filter states */
+  .hall-rooms.filtering .p-frame-wrap:not(.glow),
+  .hall-rooms.filtering .m-alcove-wrap:not(.glow){opacity:0.28;filter:grayscale(55%);}
+  .hall-rooms.filtering .p-frame-wrap.glow .p-frame,
+  .hall-rooms.filtering .m-alcove-wrap.glow .m-alcove{
+    box-shadow:0 0 0 4px #ecd88f, 0 0 0 7px var(--gold), 0 0 26px 6px rgba(201,162,39,0.85);
+    transform:translateY(-4px);
+  }
+  .hall-rooms.filtering .p-frame-wrap.glow .p-nameplate{color:#f6e6ab;}
+
+  /* Money moment caption */
+  .money-caption{
+    max-width:1220px;margin:14px auto 0;padding:0 20px;text-align:center;
+  }
+  .money-caption p{
+    display:inline-block;background:var(--navy-deep);color:#f6e6ab;
+    padding:12px 20px;border-radius:10px;font-size:16.5px;font-weight:600;
+    border:1px solid var(--gold);max-width:100%;
+  }
+  .money-caption[hidden]{display:none;}
+
+  /* JQA bonus */
+  .jqa-cta{max-width:1220px;margin:20px auto 0;padding:0 20px;}
+  .jqa-card{
+    background:var(--white);border:2px solid var(--gold);border-radius:14px;
+    padding:16px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  }
+  .jqa-card .jqa-icon{
+    width:52px;height:52px;border-radius:50%;background:var(--navy);color:var(--gold);
+    display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;
+  }
+  .jqa-card .jqa-text{flex:1;min-width:200px;}
+  .jqa-card .jqa-text strong{color:var(--navy);font-size:17px;}
+  .jqa-card .jqa-text span{display:block;color:var(--slate);font-size:15px;margin-top:2px;}
+  .jqa-card button{
+    background:var(--navy);color:#fff;border:none;padding:11px 20px;border-radius:10px;
+    font-weight:700;font-size:15.5px;min-height:44px;
+  }
+  .jqa-card button:hover{background:var(--navy-deep);}
+  .jqa-card.visited{border-color:var(--green);}
+  .jqa-card.visited .jqa-icon{background:var(--green);color:#fff;}
+
+  /* ---------- Filters ---------- */
+  .filters{
+    max-width:1220px;margin:24px auto 0;padding:0 20px;
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;
+  }
+  .filters-label{font-weight:700;color:var(--navy);font-size:16px;}
+  .chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+  .chip{
+    background:#fff;border:2px solid var(--steel);color:var(--steel);
+    padding:10px 18px;border-radius:999px;font-weight:600;font-size:15.5px;
+    min-height:44px;transition:background .2s ease,color .2s ease;
+  }
+  .chip:hover{background:#eaf1fa;}
+  .chip.active{background:var(--steel);color:#fff;}
+  .clear-filter{
+    background:none;border:2px solid var(--crimson);color:var(--crimson);
+    padding:9px 16px;border-radius:999px;font-weight:600;font-size:15px;min-height:44px;
+  }
+  .clear-filter:hover{background:#fbe9eb;}
+
+  /* ---------- Match CTA ---------- */
+  .match-cta{max-width:1220px;margin:28px auto 0;padding:0 20px;text-align:center;}
+  .match-cta button{
+    background:var(--navy);color:#fff;border:none;padding:16px 30px;
+    border-radius:12px;font-size:18px;font-weight:700;min-height:48px;
+    box-shadow:0 4px 14px rgba(27,42,74,0.35);
+  }
+  .match-cta button:hover{background:var(--navy-deep);}
+  .match-cta p{color:var(--slate);font-size:15.5px;margin:0 0 12px;}
+
+  /* ---------- Footer ---------- */
+  footer{text-align:center;color:var(--slate);font-size:15px;padding:34px 20px 40px;}
+
+  /* ---------- Dossier overlay ---------- */
+  .dossier-overlay{
+    position:fixed;inset:0;background:rgba(16,32,60,0.6);
+    display:flex;align-items:flex-end;justify-content:center;z-index:50;
+  }
+  .dossier-overlay[hidden]{display:none;}
+  .dossier-card{
+    background:#fff;width:100%;max-width:720px;max-height:88vh;overflow-y:auto;
+    border-radius:20px 20px 0 0;padding:30px 30px 34px;position:relative;
+    animation:slideUp .32s ease;box-shadow:0 -10px 40px rgba(0,0,0,0.35);
+  }
+  @keyframes slideUp{from{transform:translateY(100%);}to{transform:translateY(0);}}
+  .close-btn{
+    position:absolute;top:16px;right:16px;background:var(--paper);
+    border:none;width:40px;height:40px;border-radius:50%;font-size:20px;
+    color:var(--navy);line-height:1;
+  }
+  .close-btn:hover{background:#e4e9f1;}
+  .dossier-head{display:flex;gap:20px;align-items:center;margin-bottom:18px;flex-wrap:wrap;}
+  .dossier-portrait{width:100px;height:130px;border-radius:6px;overflow:hidden;flex-shrink:0;
+    box-shadow:0 0 0 3px #d8c58a,0 0 0 5px #8a6f2a;}
+  .dossier-portrait.wide{width:180px;height:110px;}
+  .dossier-portrait img{width:100%;height:100%;object-fit:cover;display:block;}
+  .dossier-title h2{font-size:24px;color:var(--navy);}
+  .dossier-meta{color:var(--slate);font-size:15.5px;margin-top:4px;}
+  .dossier-section{margin-top:20px;}
+  .dossier-section h3{
+    color:var(--steel);font-size:14px;text-transform:uppercase;letter-spacing:0.8px;
+    border-bottom:2px solid var(--steel);padding-bottom:6px;margin-bottom:10px;
+  }
+  .dossier-section p, .dossier-section li{font-size:18px;line-height:1.55;color:var(--ink);}
+  .dossier-section ul{margin:0;padding-left:22px;}
+  .dossier-section li{margin-bottom:8px;}
+  .quote-block{
+    margin-top:16px;background:var(--paper);border-left:4px solid var(--gold);
+    border-radius:8px;padding:14px 16px;font-size:19px;font-style:italic;color:var(--navy);
+  }
+  .hook-block{
+    margin-top:16px;background:#fdf3e0;border:1px solid var(--gold);
+    border-radius:10px;padding:14px 16px;font-size:16.5px;color:var(--ink);
+  }
+  .hook-block strong{color:var(--navy);}
+  .term-btn{
+    background:rgba(46,116,181,0.12);color:var(--steel);border:none;border-bottom:2px dotted var(--steel);
+    padding:0 3px;font:inherit;font-weight:600;cursor:pointer;border-radius:3px;
+  }
+  .term-bubble{
+    display:block;margin-top:6px;background:var(--navy);color:#fff;padding:8px 12px;
+    border-radius:8px;font-size:15px;font-style:normal;font-weight:400;
+  }
+  .movement-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;}
+  .m-tag{
+    background:var(--paper);border:1px solid #c8d2e0;color:var(--navy);
+    font-size:14px;font-weight:600;padding:6px 14px;border-radius:999px;
+  }
+  .people-strip{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;}
+  .people-strip .ps-item{
+    width:82px;display:flex;flex-direction:column;align-items:center;gap:4px;
+    background:none;border:none;padding:0;
+  }
+  .people-strip .ps-thumb{width:100%;aspect-ratio:3/4;border-radius:5px;overflow:hidden;
+    box-shadow:0 0 0 2px #d8c58a,0 0 0 4px #8a6f2a;}
+  .people-strip .ps-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+  .people-strip .ps-name{font-size:12.5px;font-weight:600;color:var(--ink);text-align:center;}
+
+  /* ---------- Match overlay ---------- */
+  .match-overlay{
+    position:fixed;inset:0;background:rgba(16,32,60,0.75);z-index:60;
+    display:flex;align-items:center;justify-content:center;padding:16px;
+  }
+  .match-overlay[hidden]{display:none;}
+  .match-card{
+    background:#fff;border-radius:18px;max-width:760px;width:100%;
+    max-height:92vh;overflow-y:auto;padding:26px 26px 30px;position:relative;
+  }
+  .match-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:12px;}
+  .match-timer{
+    background:var(--navy);color:#fff;font-weight:800;font-size:18px;
+    padding:8px 16px;border-radius:10px;min-width:64px;text-align:center;
+  }
+  .match-timer.low{background:var(--crimson);}
+  .match-score{color:var(--slate);font-size:15px;font-weight:600;}
+  .match-progress{color:var(--steel);font-weight:700;font-size:14px;letter-spacing:0.5px;
+    text-transform:uppercase;margin-bottom:8px;}
+  #matchClue{font-size:21px;color:var(--navy);margin-bottom:18px;line-height:1.4;font-weight:600;}
+  .match-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px;margin-bottom:16px;}
+  .match-tile{
+    display:flex;flex-direction:column;align-items:center;gap:5px;
+    background:none;border:none;padding:0;
+  }
+  .match-tile .mt-thumb{
+    width:100%;aspect-ratio:3/4;border-radius:6px;overflow:hidden;
+    box-shadow:0 0 0 3px #d8c58a,0 0 0 5px #8a6f2a;
+    transition:box-shadow .15s ease, transform .1s ease;
+  }
+  .match-tile.movement-tile .mt-thumb{aspect-ratio:16/9;box-shadow:0 0 0 2px rgba(201,162,39,0.6);}
+  .match-tile .mt-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+  .match-tile .mt-name{font-size:13.5px;font-weight:600;color:var(--ink);text-align:center;line-height:1.25;}
+  .match-tile.correct .mt-thumb{box-shadow:0 0 0 4px var(--green), 0 0 16px 3px rgba(47,125,79,0.7);}
+  .match-tile.wrong .mt-thumb{animation:shake .35s ease;box-shadow:0 0 0 4px var(--crimson);}
+  @keyframes shake{
+    0%,100%{transform:translateX(0);}20%{transform:translateX(-6px);}
+    40%{transform:translateX(6px);}60%{transform:translateX(-4px);}80%{transform:translateX(4px);}
+  }
+  .match-feedback{
+    background:var(--paper);border-radius:10px;padding:12px 14px;font-size:15.5px;
+    color:var(--ink);margin-bottom:14px;border-left:4px solid var(--steel);
+  }
+  .match-feedback[hidden]{display:none;}
+  .match-done{text-align:center;font-size:18px;color:var(--navy);padding:16px 0;}
+  .match-done .score-big{font-size:42px;font-weight:800;color:var(--gold);display:block;margin:10px 0;}
+  .match-done button{
+    margin-top:14px;background:var(--steel);color:#fff;border:none;
+    padding:12px 24px;border-radius:10px;font-size:16px;font-weight:700;min-height:46px;
+  }
+  .match-close-x{position:absolute;top:14px;right:14px;}
+
+  /* ---------- 480px pass ---------- */
+  @media (max-width:760px){
+    .hall-rooms{flex-direction:column;}
+    .room{min-height:0;}
+    #cableCanvas{display:none;}
+    .room-labels{flex-direction:column;gap:0;}
+  }
+  @media (max-width:480px){
+    .p-frame-wrap{flex-direction:row;align-items:center;gap:10px;}
+    .p-frame{max-width:70px;}
+    .p-nameplate{margin-top:0;max-width:none;flex:1;text-align:left;}
+    .room-frames{gap:10px;}
+    .filters-label{width:100%;text-align:center;}
+    .chip{padding:9px 14px;font-size:15px;}
+    .dossier-overlay{align-items:stretch;}
+    .dossier-card{max-width:100%;max-height:100%;height:100%;border-radius:0;padding:22px 16px 28px;}
+    .dossier-head{gap:14px;}
+    .dossier-portrait{width:76px;height:100px;}
+    .dossier-portrait.wide{width:130px;height:80px;}
+    .dossier-title h2{font-size:20px;}
+    .match-grid{grid-template-columns:repeat(auto-fill,minmax(80px,1fr));}
+    #matchClue{font-size:18px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <h1>Reformers' Hall of Fame</h1>
+      <p class="subtitle" id="subtitleText"></p>
+    </div>
+    <div class="counter">
+      <span class="counter-num" id="counterNum">0/15</span>
+      <span class="counter-label" id="counterLabel">exhibits visited</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <p class="intro" id="introText"></p>
+
+  <section class="plaque" id="plaque">
+    <h3 id="plaqueTitle"></h3>
+    <p id="plaqueText"></p>
+  </section>
+
+  <div class="hall-hero">
+    <img class="hall-hero-img" src="assets/hall.webp" alt="A grand navy museum hall at night, with glowing portrait frames on one side and lit exhibit alcoves on the other, connected by faint threads of light." loading="eager">
+  </div>
+
+  <div class="hall-wrap">
+    <div class="room-labels">
+      <div class="rl" id="peopleRoomLabel"></div>
+      <div class="rl" id="movementsRoomLabel"></div>
+    </div>
+    <div class="hall-rooms" id="hallRooms">
+      <canvas id="cableCanvas"></canvas>
+      <div class="room" id="peopleRoom">
+        <div class="room-frames" id="peopleFrames"></div>
+      </div>
+      <div class="room" id="movementsRoom">
+        <div class="room-frames" id="movementFrames"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="money-caption" id="moneyCaption" hidden>
+    <p id="moneyCaptionText"></p>
+  </div>
+
+  <div class="jqa-cta">
+    <div class="jqa-card" id="jqaCard">
+      <div class="jqa-icon">&#9733;</div>
+      <div class="jqa-text">
+        <strong id="jqaName"></strong>
+        <span id="jqaSub">Bonus alcove &mdash; not required, but worth a visit.</span>
+      </div>
+      <button id="openJqa">Visit</button>
+    </div>
+  </div>
+
+  <section class="filters">
+    <div class="filters-label">Trace a thread:</div>
+    <div class="chips" id="chips"></div>
+    <button class="clear-filter" id="clearFilter" hidden>Clear thread</button>
+  </section>
+
+  <section class="match-cta">
+    <p id="matchCtaText"></p>
+    <button id="startMatch"></button>
+  </section>
+</main>
+
+<footer id="footerText"></footer>
+
+<!-- Dossier overlay -->
+<div class="dossier-overlay" id="dossierOverlay" hidden>
+  <div class="dossier-card" id="dossierCard">
+    <button class="close-btn" id="closeDossier" aria-label="Close">&#10005;</button>
+    <div id="dossierContent"></div>
+  </div>
+</div>
+
+<!-- Match overlay -->
+<div class="match-overlay" id="matchOverlay" hidden>
+  <div class="match-card">
+    <button class="close-btn match-close-x" id="closeMatch" aria-label="Close">&#10005;</button>
+    <div id="matchBody"></div>
+  </div>
+</div>
+
+<script>
+const COPY = {"ui":{"title":"Reformers' Hall of Fame","subtitle":"Two rooms, one big idea: Americans who decided to fix what was broken.","intro":"Tap a portrait to light up its movement — or tap a movement to light up its people. Open all 15 exhibits to finish the hall.","peopleRoomLabel":"The People","movementsRoomLabel":"The Movements","progressLabel":"exhibits visited","matchCta":"Think you can match the whole hall in 60 seconds — just for bragging rights?","matchButton":"Match the Hall","abolitionCaption":"Five portraits, one glow: abolition was the center of this era — most reformers started there, or ended there."},"awakeningPlaque":{"title":"The Engine: The Second Great Awakening","text":"In the early 1800s, [revival] preaching swept America. Preachers said ordinary people could choose goodness. Reformers took the next step: if people can change, society can change too."},"movements":[{"id":"abolition","name":"Abolition","tagline":"End slavery — now or gradually?","points":["Reformers called it [abolition]: the fight to end slavery, the ownership of human beings.","Some wanted slavery ended slowly. William Lloyd Garrison's newspaper, The Liberator (1831), demanded freedom now.","Frederick Douglass told his own story — living proof against every excuse for slavery."],"hook":"Garrison publicly burned a copy of the Constitution. Any deal that protected slavery, he said, was a deal with evil."},{"id":"womens-rights","name":"Women's Rights","tagline":"Seneca Falls, 1848.","points":["About 300 people met in a New York chapel and signed the Declaration of Sentiments.","It copied the famous words of 1776 — with one change: 'all men and women are created equal.'"],"hook":"Reformer Amelia Bloomer promoted comfortable trousers. Crowds jeered — even dogs barked. The mockery got so fierce that activists dropped the pants to save the vote."},{"id":"education","name":"Education Reform","tagline":"Free 'common schools' for every child.","points":["Horace Mann led the push: schools paid for by taxes, open to all children.","He wanted trained teachers and longer school years."],"hook":"School rulebooks of the era listed lashes — whippings — for crimes like 'boys and girls playing together.' Or 'wearing long fingernails.'"},{"id":"temperance","name":"Temperance","tagline":"Against alcohol's wreckage.","points":["This movement was called [temperance]: the push to stop, or limit, the drinking of alcohol.","In 1830, the average American drank about 7 gallons of pure alcohol a year — triple today's rate.","Families signed pledges: written promises not to drink. Maine passed the first statewide ban in 1851."],"hook":"Churches, women's groups, and employers all joined in. It became the biggest mass movement of the era."},{"id":"prison-reform","name":"Prison & Mental Health Reform","tagline":"Dorothea Dix's crusade.","points":["Dorothea Dix toured jails and found mentally ill people caged with criminals — chained and beaten.","Her detailed report shocked the Massachusetts [legislature] into action.","Dozens of new hospitals followed across the country — places built to heal, not punish."],"hook":"She did not shout. She brought facts — county by county, jail by jail — until lawmakers could not look away."},{"id":"labor","name":"Labor","tagline":"The 10-hour day.","points":["Mill workers — including the young women of Lowell — worked up to 13 hours a day.","They organized 'turn-outs' — an old word for a [strike] — against wage cuts.","Early unions won small victories and planted a big idea: workers joining together to bargain as one."],"hook":"In 1836, striking Lowell workers — many of them teenage girls — marched out of the mills singing."}],"people":[{"id":"douglass","name":"Frederick Douglass","role":"He escaped slavery in 1838. Then he made himself abolition's greatest voice — speaker, writer, and publisher of The North Star.","quote":"","surprise":"He pushed President Lincoln hard to move faster against slavery. Lincoln called him the man whose opinion he valued most.","movementIds":["abolition"]},{"id":"tubman","name":"Harriet Tubman","role":"She escaped slavery in 1849 — then went back, again and again. As a conductor on the [Underground Railroad], she guided about 70 people to freedom.","quote":"I never lost a passenger.","surprise":"Later… during the Civil War, she guided a Union river raid that freed more than 700 people in a single night.","movementIds":["abolition"]},{"id":"garrison","name":"William Lloyd Garrison","role":"At age 25, he founded the anti-slavery newspaper The Liberator — and demanded freedom immediately, not someday.","quote":"I am in earnest… and I will be heard!","surprise":"He publicly burned a copy of the Constitution, calling any deal that protected slavery a deal with evil. Even some allies gasped.","movementIds":["abolition"]},{"id":"grimkes","name":"Sarah & Angelina Grimké","role":"Daughters of a wealthy South Carolina slaveholder, they moved North to speak against the system their own family profited from. They were eyewitnesses no one could dismiss.","quote":"","surprise":"In 1838, Angelina became the first American woman to speak before a state [legislature].","movementIds":["abolition","womens-rights"]},{"id":"mann","name":"Horace Mann","role":"The 'Father of the Common School.' He fought for free, tax-paid schools with trained teachers — open to every child.","quote":"Be ashamed to die until you have won some victory for humanity.","surprise":"He spoke those words to college students in 1859 — just weeks before he died. It was his last great speech.","movementIds":["education"]},{"id":"dix","name":"Dorothea Dix","role":"A quiet Boston teacher who became the era's most effective one-woman [lobby] for people with mental illness. Lawmakers acted because her facts were impossible to ignore.","quote":"","surprise":"She personally inspected hundreds of jails, county by county — taking careful notes the whole way.","movementIds":["prison-reform"]},{"id":"stanton","name":"Elizabeth Cady Stanton","role":"Lead author of the Declaration of Sentiments. She organized the Seneca Falls meeting with Lucretia Mott in 1848.","quote":"","surprise":"The idea sparked after she and Mott were forced to sit silent at an abolition convention in London. That snub helped start a movement.","movementIds":["womens-rights"]},{"id":"anthony","name":"Susan B. Anthony","role":"She started as a [temperance] worker and became the women's-rights movement's master organizer. Stanton wrote; Anthony organized.","quote":"","surprise":"Later… decades after this era, she was arrested — for the crime of voting.","movementIds":["womens-rights","temperance"]}],"bonusAlcove":{"id":"jqa","name":"The Ex-President in the Hall","title":"John Quincy Adams","text":"After serving as president, John Quincy Adams went back to Congress — and picked a fight. Congress had a [gag rule]: a ban on even discussing any anti-slavery [petition]. Adams fought that rule for 17 years, until it finally fell in 1844.","surprise":"At 73, he argued for 9 hours before the Supreme Court to defend the African captives of the ship Amistad. They went free."},"match":{"intro":"You get 60 seconds. Match each clue to the right portrait or alcove — no grades, no records, just bragging rights.","items":[{"clue":"Found the mentally ill caged with criminals — and made lawmakers act.","targetId":"dix","targetType":"person","oneLiner":"Dorothea Dix's facts pushed lawmakers to build hospitals that healed instead of punished."},{"clue":"Burned a copy of the Constitution in front of a crowd.","targetId":"garrison","targetType":"person","oneLiner":"William Lloyd Garrison founded The Liberator at 25 and demanded freedom now."},{"clue":"Said: 'I never lost a passenger.'","targetId":"tubman","targetType":"person","oneLiner":"Harriet Tubman guided about 70 people to freedom — and never lost one."},{"clue":"Published The North Star and pushed Lincoln to move faster.","targetId":"douglass","targetType":"person","oneLiner":"Frederick Douglass — Lincoln called him the man whose opinion he valued most."},{"clue":"Sisters who spoke out against the system their own family profited from.","targetId":"grimkes","targetType":"person","oneLiner":"The Grimké sisters were eyewitnesses no one could dismiss."},{"clue":"'Be ashamed to die until you have won some victory for humanity.'","targetId":"mann","targetType":"person","oneLiner":"Horace Mann — the 'Father of the Common School.'"},{"clue":"Wrote the Declaration of Sentiments: 'all men and women are created equal.'","targetId":"stanton","targetType":"person","oneLiner":"Elizabeth Cady Stanton organized Seneca Falls with Lucretia Mott in 1848."},{"clue":"Later… arrested for the crime of voting.","targetId":"anthony","targetType":"person","oneLiner":"Susan B. Anthony: Stanton wrote, Anthony organized."},{"clue":"Americans drank about 7 gallons of pure alcohol a year. This movement fought back.","targetId":"temperance","targetType":"movement","oneLiner":"Temperance became the biggest mass movement of the era."},{"clue":"School rulebooks listed lashes for 'wearing long fingernails.'","targetId":"education","targetType":"movement","oneLiner":"Education reform: free, tax-paid schools for every child."},{"clue":"Lowell mill workers held 'turn-outs' against 13-hour days.","targetId":"labor","targetType":"movement","oneLiner":"Labor's big idea: workers joining together to bargain as one."},{"clue":"Crowds jeered — even dogs barked — at women wearing comfortable trousers.","targetId":"womens-rights","targetType":"movement","oneLiner":"Activists dropped the Bloomer trousers to keep every eye on the vote."}]},"terms":{"revival":"A huge, emotional church meeting meant to stir people's faith.","abolition":"The movement to end slavery — the ownership of human beings.","temperance":"The movement to stop or limit the drinking of alcohol.","legislature":"The group of elected people who make a state's laws.","strike":"When workers stop working, together, until their demands are heard.","Underground Railroad":"A secret network of people and safe houses that helped enslaved people reach freedom.","lobby":"A person who works to convince lawmakers to pass or change a law.","gag rule":"A rule in Congress that banned even talking about anti-slavery petitions.","petition":"A written request, signed by many people, asking the government to act."},"footer":"Made for 8th Grade U.S. History · TEKS 8.24A, 8.24B, 8.22B, 8.23E, 8.25B"};
+
+const ASSETS = {
+  hall:'assets/hall.webp',
+  douglass:'assets/douglass.webp', tubman:'assets/tubman.webp', garrison:'assets/garrison.webp',
+  grimkes:'assets/grimkes.webp', mann:'assets/mann.webp', dix:'assets/dix.webp',
+  stanton:'assets/stanton.webp', anthony:'assets/anthony.webp',
+  abolition:'assets/alcove-abolition.webp', 'womens-rights':'assets/alcove-womens-rights.webp',
+  education:'assets/alcove-education.webp', temperance:'assets/alcove-temperance.webp',
+  'prison-reform':'assets/alcove-prison-reform.webp', labor:'assets/alcove-labor.webp'
+};
+
+const state = { visited:new Set(), activeFilter:null, jqaVisited:false };
+
+function renderTermText(text){
+  return text.replace(/\[([^\]]+)\]/g, (m, term) => {
+    const def = COPY.terms[term] || '';
+    const safe = term.replace(/"/g,'&quot;');
+    return `<button type="button" class="term-btn" data-term="${safe}">${term}</button>`;
+  }).replace(/all men and women/g, 'all men <span class="and-women">and women</span>')
+    .replace(/\bThe Liberator\b/g, '<em>The Liberator</em>')
+    .replace(/\bThe North Star\b/g, '<em>The North Star</em>')
+    .replace(/\bAmistad\b/g, '<em>Amistad</em>');
+}
+
+function wireTermButtons(container){
+  container.querySelectorAll('.term-btn').forEach(btn=>{
+    btn.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      const term = btn.dataset.term;
+      const already = btn.nextElementSibling && btn.nextElementSibling.classList.contains('term-bubble');
+      if(already){ btn.nextElementSibling.remove(); return; }
+      const bubble = document.createElement('span');
+      bubble.className='term-bubble';
+      bubble.textContent = COPY.terms[term] || '';
+      btn.insertAdjacentElement('afterend', bubble);
+    });
+  });
+}
+
+function init(){
+  document.getElementById('subtitleText').textContent = COPY.ui.subtitle;
+  document.getElementById('introText').textContent = COPY.ui.intro;
+  document.getElementById('peopleRoomLabel').textContent = COPY.ui.peopleRoomLabel;
+  document.getElementById('movementsRoomLabel').textContent = COPY.ui.movementsRoomLabel;
+  document.getElementById('counterLabel').textContent = COPY.ui.progressLabel;
+  document.getElementById('plaqueTitle').textContent = COPY.awakeningPlaque.title;
+  document.getElementById('plaqueText').innerHTML = renderTermText(COPY.awakeningPlaque.text);
+  document.getElementById('matchCtaText').textContent = COPY.ui.matchCta;
+  document.getElementById('startMatch').textContent = COPY.ui.matchButton;
+  document.getElementById('moneyCaptionText').textContent = COPY.ui.abolitionCaption;
+  document.getElementById('footerText').textContent = COPY.footer;
+  document.getElementById('jqaName').textContent = COPY.bonusAlcove.name + ': ' + COPY.bonusAlcove.title;
+  wireTermButtons(document.getElementById('plaque'));
+
+  buildPeopleFrames();
+  buildMovementFrames();
+  buildChips();
+  updateCounter();
+
+  document.getElementById('openJqa').addEventListener('click', openJqaDossier);
+  document.getElementById('closeDossier').addEventListener('click', closeDossier);
+  document.getElementById('dossierOverlay').addEventListener('click', (e)=>{
+    if(e.target.id==='dossierOverlay') closeDossier();
+  });
+  document.getElementById('clearFilter').addEventListener('click', clearFilterFn);
+  document.getElementById('startMatch').addEventListener('click', startMatch);
+  document.getElementById('closeMatch').addEventListener('click', closeMatch);
+  document.getElementById('matchOverlay').addEventListener('click', (e)=>{
+    if(e.target.id==='matchOverlay') closeMatch();
+  });
+  window.addEventListener('resize', drawCables);
+}
+
+function buildPeopleFrames(){
+  const wrap = document.getElementById('peopleFrames');
+  COPY.people.forEach(p=>{
+    const el = document.createElement('div');
+    el.className='p-frame-wrap';
+    el.id = 'p-'+p.id;
+    el.innerHTML = `
+      <button class="p-frame-btn" data-person="${p.id}" aria-label="${p.name}">
+        <span class="p-frame"><img src="${ASSETS[p.id]}" alt="Portrait of ${p.name}" loading="eager"></span>
+        <span class="p-nameplate">${p.name}</span>
+      </button>`;
+    el.querySelector('.p-frame-btn').addEventListener('click', ()=>openPersonDossier(p.id));
+    wrap.appendChild(el);
+  });
+}
+
+function buildMovementFrames(){
+  const wrap = document.getElementById('movementFrames');
+  COPY.movements.forEach(m=>{
+    const el = document.createElement('div');
+    el.className='m-alcove-wrap';
+    el.id = 'm-'+m.id;
+    el.innerHTML = `
+      <button class="m-alcove-btn" data-movement="${m.id}" aria-label="${m.name}">
+        <span class="m-alcove">
+          <img src="${ASSETS[m.id]}" alt="Illustration for the ${m.name} movement" loading="eager">
+          <span class="m-label">${m.name}</span>
+        </span>
+      </button>`;
+    el.querySelector('.m-alcove-btn').addEventListener('click', ()=>openMovementDossier(m.id));
+    wrap.appendChild(el);
+  });
+}
+
+function buildChips(){
+  const wrap = document.getElementById('chips');
+  COPY.movements.forEach(m=>{
+    const chip = document.createElement('button');
+    chip.className='chip'; chip.textContent = m.name; chip.dataset.movement = m.id;
+    chip.addEventListener('click', ()=>toggleFilter(m.id));
+    wrap.appendChild(chip);
+  });
+}
+
+function toggleFilter(movementId){
+  if(state.activeFilter === movementId){ clearFilterFn(); return; }
+  applyFilter(movementId);
+}
+
+function applyFilter(movementId){
+  state.activeFilter = movementId;
+  const movement = COPY.movements.find(m=>m.id===movementId);
+  document.getElementById('hallRooms').classList.add('filtering');
+  document.querySelectorAll('.p-frame-wrap').forEach(el=>el.classList.remove('glow'));
+  document.querySelectorAll('.m-alcove-wrap').forEach(el=>el.classList.remove('glow'));
+  document.getElementById('m-'+movementId).classList.add('glow');
+  const litPeople = COPY.people.filter(p=>p.movementIds.includes(movementId));
+  litPeople.forEach(p=>{
+    const el = document.getElementById('p-'+p.id);
+    if(el) el.classList.add('glow');
+  });
+  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active', c.dataset.movement===movementId));
+  document.getElementById('clearFilter').hidden = false;
+
+  const moneyCaption = document.getElementById('moneyCaption');
+  if(movementId==='abolition'){
+    moneyCaption.hidden = false;
+  } else {
+    moneyCaption.hidden = true;
+  }
+  requestAnimationFrame(drawCables);
+}
+
+function clearFilterFn(){
+  state.activeFilter = null;
+  document.getElementById('hallRooms').classList.remove('filtering');
+  document.querySelectorAll('.p-frame-wrap').forEach(el=>el.classList.remove('glow'));
+  document.querySelectorAll('.m-alcove-wrap').forEach(el=>el.classList.remove('glow'));
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  document.getElementById('clearFilter').hidden = true;
+  document.getElementById('moneyCaption').hidden = true;
+  requestAnimationFrame(drawCables);
+}
+
+function drawCables(){
+  const canvas = document.getElementById('cableCanvas');
+  const roomsEl = document.getElementById('hallRooms');
+  if(window.innerWidth <= 760){ return; }
+  const rect = roomsEl.getBoundingClientRect();
+  canvas.width = rect.width; canvas.height = rect.height;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  if(!state.activeFilter) return;
+
+  const movementEl = document.getElementById('m-'+state.activeFilter);
+  if(!movementEl) return;
+  const mRect = movementEl.getBoundingClientRect();
+  const mx = mRect.left - rect.left + 2;
+  const my = mRect.top - rect.top + mRect.height/2;
+
+  const litPeople = COPY.people.filter(p=>p.movementIds.includes(state.activeFilter));
+  litPeople.forEach(p=>{
+    const pEl = document.getElementById('p-'+p.id);
+    if(!pEl) return;
+    const pRect = pEl.getBoundingClientRect();
+    const px = pRect.right - rect.left - 2;
+    const py = pRect.top - rect.top + pRect.height/2;
+    ctx.beginPath();
+    ctx.moveTo(px, py);
+    const cx1 = px + (mx-px)*0.4, cx2 = px + (mx-px)*0.6;
+    ctx.bezierCurveTo(cx1, py, cx2, my, mx, my);
+    ctx.strokeStyle = 'rgba(46,116,181,0.85)';
+    ctx.lineWidth = 2.5;
+    ctx.shadowColor = 'rgba(46,116,181,0.9)';
+    ctx.shadowBlur = 8;
+    ctx.stroke();
+  });
+}
+
+function markVisited(kind, id){
+  const key = kind+':'+id;
+  if(!state.visited.has(key)){
+    state.visited.add(key);
+    updateCounter();
+  }
+  const el = document.getElementById((kind==='person'?'p-':'m-')+id);
+  if(el) el.classList.add('visited');
+}
+
+function updateCounter(){
+  const total = COPY.people.length + COPY.movements.length + 1;
+  const n = state.visited.size + (state.jqaVisited?1:0);
+  const el = document.getElementById('counterNum');
+  el.textContent = n+'/'+total;
+  el.classList.toggle('complete', n===total);
+}
+
+function openPersonDossier(id){
+  const p = COPY.people.find(x=>x.id===id);
+  markVisited('person', id);
+  const movementNames = p.movementIds.map(mid=>COPY.movements.find(m=>m.id===mid).name);
+  const content = document.getElementById('dossierContent');
+  content.innerHTML = `
+    <div class="dossier-head">
+      <span class="dossier-portrait"><img src="${ASSETS[p.id]}" alt="Portrait of ${p.name}"></span>
+      <div class="dossier-title">
+        <h2>${p.name}</h2>
+        <div class="dossier-meta">${movementNames.join(' &middot; ')}</div>
+      </div>
+    </div>
+    <div class="dossier-section">
+      <h3>Who They Were</h3>
+      <p>${renderTermText(p.role)}</p>
+      ${p.quote ? `<div class="quote-block">&ldquo;${p.quote}&rdquo;</div>` : ''}
+    </div>
+    <div class="dossier-section">
+      <h3>Surprise</h3>
+      <div class="hook-block">${renderTermText(p.surprise)}</div>
+    </div>
+    <div class="movement-tags">${movementNames.map(n=>`<span class="m-tag">${n}</span>`).join('')}</div>
+  `;
+  wireTermButtons(content);
+  document.getElementById('dossierOverlay').hidden = false;
+}
+
+function openMovementDossier(id){
+  const m = COPY.movements.find(x=>x.id===id);
+  markVisited('movement', id);
+  const people = COPY.people.filter(p=>p.movementIds.includes(id));
+  const content = document.getElementById('dossierContent');
+  content.innerHTML = `
+    <div class="dossier-head">
+      <span class="dossier-portrait wide"><img src="${ASSETS[id]}" alt="Illustration for the ${m.name} movement"></span>
+      <div class="dossier-title">
+        <h2>${m.name}</h2>
+        <div class="dossier-meta"><em>${m.tagline}</em></div>
+      </div>
+    </div>
+    <div class="dossier-section">
+      <h3>The Story</h3>
+      <ul>${m.points.map(pt=>`<li>${renderTermText(pt)}</li>`).join('')}</ul>
+    </div>
+    <div class="dossier-section">
+      <h3>Hook</h3>
+      <div class="hook-block">${renderTermText(m.hook)}</div>
+    </div>
+    ${people.length ? `
+    <div class="dossier-section">
+      <h3>People in This Room</h3>
+      <div class="people-strip">
+        ${people.map(p=>`
+          <button type="button" class="ps-item" data-goto-person="${p.id}">
+            <span class="ps-thumb"><img src="${ASSETS[p.id]}" alt="${p.name}"></span>
+            <span class="ps-name">${p.name}</span>
+          </button>`).join('')}
+      </div>
+    </div>` : ''}
+  `;
+  wireTermButtons(content);
+  content.querySelectorAll('[data-goto-person]').forEach(btn=>{
+    btn.addEventListener('click', ()=>openPersonDossier(btn.dataset.gotoPerson));
+  });
+  document.getElementById('dossierOverlay').hidden = false;
+
+  if(id==='abolition'){
+    applyFilter('abolition');
+  }
+}
+
+function openJqaDossier(){
+  state.jqaVisited = true;
+  document.getElementById('jqaCard').classList.add('visited');
+  updateCounter();
+  const b = COPY.bonusAlcove;
+  const content = document.getElementById('dossierContent');
+  content.innerHTML = `
+    <div class="dossier-head">
+      <div class="dossier-title">
+        <h2>${b.title}</h2>
+        <div class="dossier-meta">${b.name}</div>
+      </div>
+    </div>
+    <div class="dossier-section">
+      <h3>The Story</h3>
+      <p>${renderTermText(b.text)}</p>
+    </div>
+    <div class="dossier-section">
+      <h3>Surprise</h3>
+      <div class="hook-block">${renderTermText(b.surprise)}</div>
+    </div>
+  `;
+  wireTermButtons(content);
+  document.getElementById('dossierOverlay').hidden = false;
+}
+
+function closeDossier(){
+  document.getElementById('dossierOverlay').hidden = true;
+}
+
+/* ---------- Match the Hall ---------- */
+let matchState = null;
+let matchTimerId = null;
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+function startMatch(){
+  const items = shuffle(COPY.match.items);
+  matchState = { items, index:0, score:0, timeLeft:60, done:false };
+  document.getElementById('matchOverlay').hidden = false;
+  renderMatchStep();
+  clearInterval(matchTimerId);
+  matchTimerId = setInterval(tickMatch, 1000);
+}
+
+function tickMatch(){
+  if(!matchState || matchState.done) return;
+  matchState.timeLeft--;
+  const timerEl = document.getElementById('matchTimer');
+  if(timerEl){
+    timerEl.textContent = matchState.timeLeft+'s';
+    timerEl.classList.toggle('low', matchState.timeLeft<=10);
+  }
+  if(matchState.timeLeft<=0){
+    endMatch();
+  }
+}
+
+function allMatchTargets(){
+  const people = COPY.people.map(p=>({id:p.id, name:p.name, img:ASSETS[p.id], type:'person'}));
+  const movements = COPY.movements.map(m=>({id:m.id, name:m.name, img:ASSETS[m.id], type:'movement'}));
+  return shuffle(people.concat(movements));
+}
+
+function renderMatchStep(){
+  const body = document.getElementById('matchBody');
+  if(matchState.index >= matchState.items.length){
+    endMatch();
+    return;
+  }
+  const item = matchState.items[matchState.index];
+  const targets = allMatchTargets();
+  body.innerHTML = `
+    <div class="match-header">
+      <div class="match-progress">Item ${matchState.index+1} of ${matchState.items.length}</div>
+      <div class="match-timer" id="matchTimer">${matchState.timeLeft}s</div>
+    </div>
+    <div class="match-score">Score: ${matchState.score}</div>
+    <p id="matchClue">${item.clue}</p>
+    <div class="match-grid" id="matchGrid">
+      ${targets.map(t=>`
+        <button type="button" class="match-tile ${t.type==='movement'?'movement-tile':''}" data-target-id="${t.id}">
+          <span class="mt-thumb"><img src="${t.img}" alt="${t.name}"></span>
+          <span class="mt-name">${t.name}</span>
+        </button>`).join('')}
+    </div>
+    <div class="match-feedback" id="matchFeedback" hidden></div>
+  `;
+  document.querySelectorAll('#matchGrid .match-tile').forEach(tile=>{
+    tile.addEventListener('click', ()=>handleMatchPick(tile, item));
+  });
+  document.getElementById('matchTimer').classList.toggle('low', matchState.timeLeft<=10);
+}
+
+function handleMatchPick(tile, item){
+  if(tile.dataset.locked) return;
+  document.querySelectorAll('#matchGrid .match-tile').forEach(t=>t.dataset.locked='1');
+  const correct = tile.dataset.targetId === item.targetId;
+  const fb = document.getElementById('matchFeedback');
+  fb.hidden = false;
+  if(correct){
+    matchState.score++;
+    tile.classList.add('correct');
+    fb.textContent = item.oneLiner;
+  } else {
+    tile.classList.add('wrong');
+    const correctTile = document.querySelector(`#matchGrid .match-tile[data-target-id="${item.targetId}"]`);
+    if(correctTile) correctTile.classList.add('correct');
+    fb.textContent = item.oneLiner;
+  }
+  matchState.index++;
+  setTimeout(()=>{
+    if(matchState && !matchState.done) renderMatchStep();
+  }, 1400);
+}
+
+function endMatch(){
+  if(!matchState || matchState.done) return;
+  matchState.done = true;
+  clearInterval(matchTimerId);
+  const body = document.getElementById('matchBody');
+  body.innerHTML = `
+    <div class="match-done">
+      You matched
+      <span class="score-big">${matchState.score} / ${matchState.items.length}</span>
+      Nice work exploring the hall!
+      <br><button id="matchAgain">Try Again</button>
+    </div>
+  `;
+  document.getElementById('matchAgain').addEventListener('click', startMatch);
+}
+
+function closeMatch(){
+  clearInterval(matchTimerId);
+  document.getElementById('matchOverlay').hidden = true;
+  matchState = null;
+}
+
+init();
+</script>
+</body>
+</html>
