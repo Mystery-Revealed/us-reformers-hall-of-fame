@@ -31,7 +31,7 @@
       "name": "Women's Rights",
       "tagline": "Seneca Falls, 1848.",
       "points": [
-        "About 300 people met in a New York chapel and signed the Declaration of Sentiments.",
+        "About 300 people met in a New York chapel, and about 100 signed the Declaration of Sentiments.",
         "It copied the famous words of 1776 — with one change: 'all men and women are created equal.'"
       ],
       "hook": "Reformer Amelia Bloomer promoted comfortable trousers. Crowds jeered — even dogs barked. The mockery got so fierce that activists dropped the pants to save the vote."
@@ -150,7 +150,7 @@
     "id": "jqa",
     "name": "The Ex-President in the Hall",
     "title": "John Quincy Adams",
-    "text": "After serving as president, John Quincy Adams went back to Congress — and picked a fight. Congress had a [gag rule]: a ban on even discussing any anti-slavery [petition]. Adams fought that rule for 17 years, until it finally fell in 1844.",
+    "text": "After serving as president, John Quincy Adams went back to Congress — and picked a fight. Congress had a [gag rule]: a ban on even discussing any anti-slavery [petition]. Adams fought that rule for 8 years, until it finally fell in 1844.",
     "surprise": "At 73, he argued for 9 hours before the Supreme Court to defend the African captives of the ship Amistad. They went free."
   },
   "match": {
@@ -253,7 +253,7 @@
     "JQA surprise keeps the spec's '9 hours' figure; historically the argument spread across two court days totaling about 9 hours.",
     "Match-mode copy deliberately contains no [term] markers — assumed no tap-bubbles under a 60-second timer.",
     "Tone map per §10: abolition and prison-reform rooms are fully serious (prison-reform hook is somber, not clever). Humor lives only in education rulebooks, temperance oddments, and the Bloomer story — where the mockery of the crowds, not the reformers, is the joke.",
-    "All protected hooks present verbatim in spirit: Constitution burning (abolition hook + Garrison surprise), barking dogs (womens-rights hook + match clue), 7 gallons (temperance + match clue), fingernail lashes (education hook + match clue), 'I never lost a passenger' (Tubman quote), 'I will be heard!' (Garrison quote), 'Be ashamed to die…' (Mann quote), Anthony 'Later…' arrest, JQA gag rule 17 years/1844 + Amistad 9 hours at 73.",
+    "All protected hooks present verbatim in spirit: Constitution burning (abolition hook + Garrison surprise), barking dogs (womens-rights hook + match clue), 7 gallons (temperance + match clue), fingernail lashes (education hook + match clue), 'I never lost a passenger' (Tubman quote), 'I will be heard!' (Garrison quote), 'Be ashamed to die…' (Mann quote), Anthony 'Later…' arrest, JQA gag rule 8 years/1844 + Amistad 9 hours at 73.",
     "File is UTF-8; Grimké contains an accented é and several em dashes/ellipses — keep encoding when inlining into HTML."
   ]
 }
